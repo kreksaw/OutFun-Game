@@ -1,0 +1,471 @@
+/* OutFun website. Colours are sampled from the game's menus and store captions; titles use the game's F2 font
+   (assets/fonts/outfun-f2.woff2, built by tools/site/build_font.py). One font texel = 1/16 em: keep F2 sizes at
+   multiples of 16px so every texel stays a whole number of pixels. */
+
+@font-face {
+  font-family: "OutFun F2";
+  src: url("../fonts/outfun-f2.woff2") format("woff2");
+  font-display: block;
+}
+
+:root {
+  --ink: #1a1428;
+  --shadow: #1a0f3a;
+  --navy: #12133a;
+  --navy-2: #1b1d4f;
+  --navy-3: #262a6e;
+  --sky: #002254;
+  --band-d: #2a1a5e;
+  --band-l: #7a2a8c;
+  --gold: #ffd232;
+  --gold-l: #ffe476;
+  --gold-d: #ffac24;
+  --orange: #ff7420;
+  --blue: #2c7af4;
+  --blue-l: #5aa6ff;
+  --blue-d: #1650c4;
+  --blue-dd: #0f3c9e;
+  --white: #ffffff;
+  --text: #e3eafa;
+  --muted: #b4bdd6;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --pix: "OutFun F2", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--navy); color: var(--text); -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+body {
+  margin: 0;
+  font: 18px/1.6 var(--body);
+  background: var(--navy);
+}
+
+img { max-width: 100%; height: auto; }
+a { color: var(--gold-l); }
+a:hover { color: var(--white); }
+:focus-visible { outline: 4px solid var(--white); outline-offset: 4px; }
+
+/* Language: no JS = English; site.js puts .fr on <html> for French. */
+html:not(.fr) [data-l="fr"], html.fr [data-l="en"] { display: none !important; }
+
+.skip {
+  position: absolute; left: 8px; top: -60px; z-index: 100;
+  background: var(--white); color: var(--ink); padding: 8px 12px; font-weight: 700;
+}
+.skip:focus { top: 8px; }
+
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* ---------- pixel text ---------- */
+.pix {
+  font-family: var(--pix);
+  font-weight: normal;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+}
+.x1 { font-size: 16px; }
+.x2 { font-size: 32px; }
+.x3 { font-size: 48px; }
+.x4 { font-size: 64px; }
+.x6 { font-size: 96px; }
+
+/* Row-by-row colour ramps of the trailer titles (sampled in tools/store/caption_shots.py): one colour per texel row of
+   the 10-row capitals, which sit on rows 3-12 of the 16-row em. */
+.ramp {
+  --r: calc(1em / 16);
+  color: var(--c4);
+  background-image: linear-gradient(to bottom,
+    var(--c0) 0 calc(var(--r) * 4), var(--c1) 0 calc(var(--r) * 5), var(--c2) 0 calc(var(--r) * 6),
+    var(--c3) 0 calc(var(--r) * 7), var(--c4) 0 calc(var(--r) * 8), var(--c5) 0 calc(var(--r) * 9),
+    var(--c6) 0 calc(var(--r) * 10), var(--c7) 0 calc(var(--r) * 11), var(--c8) 0 calc(var(--r) * 12),
+    var(--c9) 0);
+  background-size: 100% 1em;
+  background-repeat: repeat-y;
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .ramp { -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+}
+.ramp-blue {
+  --c0: #e6fcff; --c1: #cefaff; --c2: #cefaff; --c3: #b5f6ff; --c4: #9cf2ff;
+  --c5: #81e3f9; --c6: #81e3f9; --c7: #66d5f4; --c8: #4cc8f0; --c9: #40b1e5;
+}
+.ramp-orange {
+  --c0: #ffffb8; --c1: #ffeb93; --c2: #ffe16e; --c3: #ffd84a; --c4: #ffc444;
+  --c5: #ffb13f; --c6: #ff9e3a; --c7: #ff8753; --c8: #ff706c; --c9: #ff5a86;
+}
+.ramp-white {
+  --c0: #ffffff; --c1: #ffffff; --c2: #f1f4fc; --c3: #f1f4fc; --c4: #e3eafa;
+  --c5: #e3eafa; --c6: #96a4d6; --c7: #96a4d6; --c8: #a5b2de; --c9: #a5b2de;
+}
+
+/* 1-texel ink outline and a hard 1-texel drop shadow, as on the store captions. */
+.ink {
+  --o: calc(1em / 16);
+  filter:
+    drop-shadow(var(--o) 0 0 var(--ink)) drop-shadow(calc(var(--o) * -1) 0 0 var(--ink))
+    drop-shadow(0 var(--o) 0 var(--ink)) drop-shadow(0 calc(var(--o) * -1) 0 var(--ink))
+    drop-shadow(var(--o) var(--o) 0 var(--shadow));
+}
+
+/* Windows High Contrast and other forced colours drop gradient backgrounds: give the pixel titles a plain fill. */
+@media (forced-colors: active) {
+  .ramp { background: none; color: CanvasText; -webkit-text-fill-color: CanvasText; }
+  .ink { filter: none; }
+}
+
+/* ---------- header ---------- */
+.bar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--navy);
+  border-bottom: 2px solid var(--ink);
+  box-shadow: 0 2px 0 var(--band-d);
+}
+.bar .wrap { display: flex; align-items: center; gap: 20px; min-height: 60px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand img { width: 32px; height: 32px; image-rendering: pixelated; border: 2px solid var(--ink); }
+.nav { display: flex; gap: 18px; margin-left: auto; flex-wrap: wrap; }
+.nav a { color: var(--text); text-decoration: none; padding: 6px 0; }
+.nav a:hover { color: var(--gold-l); }
+.lang { display: flex; gap: 4px; }
+.lang button {
+  font: inherit; cursor: pointer; color: var(--muted);
+  min-width: 44px; min-height: 44px;
+  background: var(--navy-2); border: 2px solid var(--ink); padding: 4px 8px 2px;
+}
+.lang button[aria-pressed="true"] { color: var(--ink); background: var(--gold); }
+/* The gold Download button stays in the bar at every width, the same height as the EN / FR squares (44 px with
+   the ink edge, no drop shadow) and centred on the same line, its label on the links' middle. */
+.bar .btn-mini {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 40px; min-height: 0; margin: 0; padding: 2px 14px 0;
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.bar .btn-mini:active { transform: none; box-shadow: 0 0 0 2px var(--ink); }
+.nav .short { display: none; }
+
+@media (max-width: 1100px) {
+  /* Narrow windows: the section links move to a second row under the brand instead of disappearing. */
+  .bar .wrap { flex-wrap: wrap; row-gap: 0; min-height: 56px; }
+  .bar .btn-mini { margin-left: auto; }
+  .nav {
+    order: 3; width: 100%; margin: 0; padding: 2px 0 6px;
+    flex-wrap: nowrap; justify-content: center; gap: 18px;
+    overflow-x: auto; white-space: nowrap; scrollbar-width: none;
+    font-size: 16px;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { padding: 4px 0; }
+  section { scroll-margin-top: 100px; }
+}
+@media (max-width: 479px) {
+  .bar .wrap { padding: 0 12px; gap: 12px; }
+  .nav { justify-content: space-between; gap: 10px; font-size: 14px; }
+  .nav .long { display: none; } /* short labels (Vidéo, Voitures, IA): the six links fit a 375 px phone */
+  .nav .short { display: inline; }
+}
+@media (max-width: 359px) { .nav { gap: 8px; font-size: 13px; } }
+
+/* ---------- buttons, styled like the game's menu buttons ---------- */
+.btn {
+  display: inline-block;
+  font-family: var(--pix); font-size: 32px; line-height: 1; text-transform: uppercase;
+  -webkit-font-smoothing: none;
+  color: var(--white);
+  text-decoration: none;
+  padding: 14px 22px 16px;
+  border: 4px solid var(--gold-l);
+  box-shadow: 0 0 0 2px var(--ink), 0 6px 0 2px var(--ink);
+  text-shadow:
+    2px 0 var(--ink), -2px 0 var(--ink), 0 2px var(--ink), 0 -2px var(--ink),
+    2px 2px var(--ink), -2px -2px var(--ink), 2px -2px var(--ink), -2px 2px var(--ink);
+  background: linear-gradient(to bottom, var(--blue-l) 0 4px, var(--blue) 4px 50%, var(--blue-d) 50% calc(100% - 4px), var(--blue-dd) calc(100% - 4px));
+  margin-bottom: 8px;
+}
+.btn:hover { color: var(--white); filter: brightness(1.12); }
+.btn:active { transform: translateY(4px); box-shadow: 0 0 0 2px var(--ink), 0 2px 0 2px var(--ink); }
+.btn-gold {
+  border-color: #f8f8f8;
+  background: linear-gradient(to bottom, #fffce0 0 4px, #fff27e 4px 8px, var(--gold) 8px 55%, var(--gold-d) 55% 78%, var(--orange) 78% calc(100% - 4px), #e8820e calc(100% - 4px));
+}
+.btn-small { font-size: 16px; padding: 12px 14px 10px; border-width: 2px; min-height: 44px; min-width: 44px; }
+.btn small {
+  display: block; font-size: 16px; margin-top: 8px; color: var(--ink);
+  text-shadow: none;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  --s: 2; /* whole-number scale of the 780x440 frame */
+  position: relative;
+  overflow: hidden;
+  background: var(--sky);
+  min-height: min(calc(440px * var(--s)), calc(100vh - 60px));
+  text-align: center;
+}
+@media (max-width: 479px) { .hero { --s: 1; } }
+@media (min-width: 1560px) { .hero { --s: 3; } }
+.hero-bg {
+  position: absolute; left: 50%; bottom: 0;
+  width: calc(780px * var(--s)); height: calc(440px * var(--s));
+  max-width: none;
+  margin-left: calc(-390px * var(--s));
+  image-rendering: pixelated;
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(to bottom, rgba(0, 18, 56, .78) 0, rgba(0, 18, 56, .45) 38%, rgba(0, 18, 56, 0) 62%);
+}
+.hero-title {
+  --t: var(--s); /* scale of the title pictures: one logo pixel = --t px, one subtitle pixel = 2 * --t px */
+  position: relative; z-index: 3; /* above .hero-in's dark pool */
+  margin: 0; padding-top: 18px;
+  display: flex; flex-direction: column; align-items: center; gap: 0;
+}
+.hero .logo { width: calc(380px * var(--t)); image-rendering: pixelated; }
+/* logo.png has 6 empty rows under its shadow and sub.png 6 empty rows above its letters (12 logo pixels): pull the
+   subtitle up so the visible gap is 3 logo pixels, close without touching. */
+.hero .sub { width: calc(240px * var(--t)); image-rendering: pixelated; margin-top: calc(-15px * var(--t)); }
+@media (min-width: 1560px) { .hero-title { --t: 2; } }
+/* The bottom padding keeps the car clear of the pills on short screens: in hero.webp the car (the driver's head) starts
+   143 frame rows above the bottom edge, and 152 leaves 9 rows between them. */
+.hero-in {
+  position: relative; z-index: 2;
+  padding: 0 20px calc(152px * var(--s));
+  display: flex; flex-direction: column; align-items: center;
+}
+/* A soft dark pool behind the subtitle, tagline and buttons: it moves with the text, so the frame's red-and-white start
+   gate never reads as part of the buttons and the car stays the only bright red. */
+.hero-in::before {
+  content: ""; position: absolute; z-index: -1; left: 50%; top: -140px;
+  width: min(1100px, 100%); height: 360px; transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(0, 18, 56, .6) 55%, rgba(0, 18, 56, 0));
+  pointer-events: none;
+}
+@media (max-width: 479px) { .hero-in::before { display: none; } }
+/* The tagline belongs to the title: sub.png has 5 empty rows under its letters (20 px at 2x) and the F2 capitals start
+   3 texels down (6 px), so -16 px leaves ~10 px between SUNSET JOYRIDE and the tagline. The buttons stand apart below. */
+.tagline { margin: -16px 0 0; }
+.cta { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; margin-top: 48px; }
+.other { margin: 4px 0 0; font-size: 16px; }
+.other a { color: var(--white); }
+.pills { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.pills li {
+  font-family: var(--pix); font-size: 16px; line-height: 1; text-transform: uppercase; -webkit-font-smoothing: none;
+  color: var(--gold-l); background: var(--navy); border: 2px solid var(--gold-d);
+  box-shadow: 0 0 0 2px var(--ink);
+  padding: 7px 10px 5px;
+}
+.pills li.hot { background: var(--gold); border-color: #fff27e; }
+.pills li.hot a { color: var(--ink); text-decoration: none; }
+/* The platform logos (pixel art, 2 px per texel) in one pill as tall as the text pills. */
+.pills li.os { display: flex; padding: 0; }
+.pills li.os a { display: flex; align-items: center; gap: 10px; padding: 2px 10px; } /* the logos go to Download */
+.pills li.os img { image-rendering: pixelated; }
+/* Wide screens: the pills line runs exactly under the two buttons, from the left edge of the first to the right edge of
+   the second, its five blocks spread with equal gaps. The block is as wide as the wider of the two rows: if the pills
+   are the wider one (French), the buttons grow to meet them. */
+@media (min-width: 760px) {
+  .cta-block { display: grid; width: max-content; max-width: 100%; }
+  .cta-block .cta { flex-wrap: nowrap; }
+  .cta-block .cta .btn { flex: 1 1 auto; text-align: center; }
+  .cta-block .pills { flex-wrap: nowrap; justify-content: space-between; }
+}
+
+@media (max-width: 479px) {
+  /* Phones: the 1x frame comes first, right under the header, with the logo over its sky; the rest follows below,
+     so the car is on the first screen. */
+  .hero { display: flex; flex-direction: column; }
+  .hero::before { bottom: auto; height: 200px; background: linear-gradient(to bottom, rgba(0, 18, 56, .7), rgba(0, 18, 56, 0)); }
+  .hero-bg { order: 0; position: relative; z-index: 0; align-self: flex-start; left: auto; bottom: auto; margin: 0 0 0 calc(50% - 390px); }
+  .hero-title { position: absolute; top: 0; left: 0; right: 0; padding: 14px 16px 0; }
+  .hero .logo { width: min(342px, 100%); }
+  .hero .sub { width: 180px; margin-top: -11px; } /* 0.9 px per logo pixel, 1.5 px per subtitle pixel: ~3 px gap */
+  .hero-in { order: 1; padding: 16px 16px 28px; background: var(--navy); }
+  .hero .cta-trailer { display: none; }
+  .tagline { margin-top: 4px; } /* phones: the title sits over the picture, the tagline starts the block below it */
+  .cta { margin-top: 16px; }
+  .pills .wide-only { display: none; }
+  .brand span { display: none; }
+}
+@media (max-width: 419px) { .hero .logo, .hero .sub { image-rendering: auto; } }
+
+/* ---------- sections ---------- */
+section { scroll-margin-top: 64px; }
+.band {
+  /* the trailer's striped caption band: 2 texels dark, 1 texel light (texel = 2px) */
+  background: repeating-linear-gradient(to bottom, var(--band-d) 0 4px, var(--band-l) 4px 6px);
+  border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink);
+  padding: 18px 20px;
+  text-align: center;
+}
+.band h2 { margin: 0; }
+.band-title { font-size: 64px; } /* 4 px per texel */
+@media (max-width: 600px) {
+  .band { padding: 16px 12px; }
+  .band-title { font-size: 48px; } /* 3 px per texel */
+}
+.block { padding: 24px 0 64px; } /* user 2026-12-06: the text starts close under the band title */
+.block.alt { background: var(--navy-2); }
+.intro { max-width: 820px; margin: 0 auto 36px; text-align: center; font-size: 20px; text-wrap: balance; }
+.note { color: var(--muted); font-size: 16px; text-align: center; margin: 16px 0 0; }
+.stages { max-width: 1000px; margin: 30px auto 0; text-align: center; font-size: 16px; color: #a9a6d6; }
+
+.cards { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
+.cards-3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 960px) { .cards-3 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .cards-3 { grid-template-columns: 1fr; } }
+.card {
+  background: var(--navy-2);
+  border: 2px solid var(--navy-3);
+  box-shadow: 0 0 0 2px var(--ink), 6px 6px 0 2px rgba(0, 0, 0, .35);
+  padding: 20px 20px 18px;
+}
+.block.alt .card { background: var(--navy); }
+.card h3 { margin: 0 0 12px; }
+.card p { margin: 0; color: var(--text); }
+/* The game: seven tiles of one size; the last row is centred. Tribute races is gold-edged like the game's SPECIAL
+   button. */
+.cards-center { display: flex; flex-wrap: wrap; justify-content: center; }
+.cards-center > .card { flex: 0 0 calc((100% - 3 * 22px) / 4); }
+@media (max-width: 999px) { .cards-center > .card { flex-basis: calc((100% - 2 * 22px) / 3); } }
+@media (max-width: 760px) { .cards-center > .card { flex-basis: calc((100% - 22px) / 2); } }
+@media (max-width: 560px) { .cards-center > .card { flex-basis: 100%; } }
+.card-tribute { border-color: var(--gold-d); }
+
+/* cars: garage tiles, one shared picture size so the cars keep their real sizes against each other */
+.garage { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; }
+.garage .car { flex: 0 1 270px; display: flex; flex-direction: column; }
+@media (max-width: 600px) {
+  /* phones: one swipeable row (the next car peeks in) instead of seven stacked cards */
+  .garage {
+    flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto;
+    scroll-snap-type: x mandatory; scroll-padding: 0 20px;
+    margin: 0 -20px; padding: 4px 20px 16px;
+  }
+  .garage .car { flex: 0 0 82%; scroll-snap-align: start; }
+}
+.car-plate {
+  margin: -20px -20px 16px;
+  background: linear-gradient(to bottom, #2b3088 0, #1f2366 62%, #171a52 62%, #12143e);
+  border-bottom: 2px solid var(--ink);
+}
+/* one picture pixel = one game texel, shown at a whole 2x (a little less only on the narrowest phones) */
+.car-plate img { display: block; width: min(256px, 100%); height: auto; margin: 0 auto; image-rendering: pixelated; }
+.car h3 { margin: 0 0 10px; }
+.car p { font-size: 16px; }
+/* engine on one line, power and weight on the next, pinned to the card's bottom so the rows line up */
+.car .specs { margin-top: auto; padding-top: 14px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.specs .engine, .specs .perf { display: block; }
+.specs .perf { color: var(--gold-l); }
+.specs span span:not(.sep) { white-space: nowrap; }
+
+/* trailer */
+.video {
+  display: block; width: 100%; max-width: 1080px; height: auto; margin: 0 auto;
+  background: #000; border: 2px solid var(--ink); box-shadow: 0 0 0 4px var(--band-d), 0 0 0 6px var(--ink);
+}
+
+/* gallery */
+.gallery { display: grid; gap: 26px; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); margin: 0; padding: 0; }
+.gallery figure { margin: 0; }
+.gallery a.shot { display: block; border: 2px solid var(--ink); box-shadow: 0 0 0 4px var(--band-d), 0 0 0 6px var(--ink); background: #000; }
+.gallery img { display: block; width: 100%; max-width: 780px; aspect-ratio: 780 / 440; }
+.gallery a.shot:hover img { filter: brightness(1.08); }
+.gallery figcaption { text-align: center; margin-top: 16px; white-space: nowrap; }
+
+/* viewer */
+.viewer { padding: 0; border: 0; background: transparent; max-width: none; max-height: none; color: var(--text); }
+.viewer::backdrop { background: rgba(10, 9, 32, .92); }
+.viewer figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.viewer img { image-rendering: pixelated; max-width: none; border: 2px solid var(--ink); background: #000; }
+.viewer img.smooth { image-rendering: auto; }
+.viewer-tools { display: flex; gap: 12px; align-items: center; }
+.viewer-tools button { cursor: pointer; }
+.viewer-count { color: var(--muted); min-width: 4em; text-align: center; }
+.viewer-cap { min-height: 1em; }
+
+/* AI section */
+.zeros { display: grid; gap: 22px; grid-template-columns: repeat(3, 1fr); margin: 0 0 40px; }
+@media (max-width: 760px) { .zeros { grid-template-columns: 1fr; } }
+.zero { text-align: center; margin: 0; }
+.zero .x6 { display: block; margin-bottom: 12px; }
+.made { text-align: center; margin: 34px 0 0; color: var(--muted); }
+
+/* downloads */
+.platforms { display: grid; gap: 26px; grid-template-columns: repeat(auto-fill, minmax(min(440px, 100%), 1fr)); }
+.platform {
+  position: relative;
+  display: flex; flex-direction: column; align-items: flex-start;
+  background: var(--navy-2);
+  border: 2px solid #2e2c6e;
+  box-shadow: 0 0 0 2px var(--ink), 6px 6px 0 2px rgba(0, 0, 0, .35);
+  padding: 20px;
+}
+.platform.mine { border-color: var(--gold-l); }
+.yours {
+  display: none; position: absolute; top: 20px; right: 20px; margin: 0;
+  padding: 6px 8px 4px; background: var(--gold); color: var(--ink); border: 2px solid var(--ink);
+}
+.platform.mine .yours { display: block; }
+/* Card head: the icon on the left, as tall as the two lines on its right (the name, then the status). The icons are
+   14x14 texels, so 70 px is a whole 5x. */
+.plat-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+.platform .icon { flex: none; width: 70px; height: 70px; image-rendering: pixelated; }
+.plat-name { height: 70px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; }
+.platform h3 { margin: -4px 0 0; white-space: nowrap; } /* the F2 capitals start 6 px under the line top: with their 2 px outline, their top meets the icon top */
+.platform .status { margin: 0; display: flex; }
+/* Narrow cards (phones, and two columns just above 900 px): the "Your device" badge would cover the name, so it sits on
+   the card's top edge like a tab. Below 360 px screens a card is too narrow for IPHONE & IPAD beside its icon: the icon goes
+   back above the name. */
+.platform { container-type: inline-size; }
+@container (max-width: 430px) { /* content width: name 194 + icon 82 + badge 131 + room */
+  .yours { top: -15px; right: 14px; }
+}
+@container (max-width: 275px) {
+  .plat-head { flex-direction: column; gap: 14px; }
+  .plat-name { height: auto; gap: 10px; }
+  .platform h3 { margin: 0; }
+}
+.status > span {
+  display: inline-block; font-size: 16px; padding: 6px 8px 4px; border: 2px solid var(--ink);
+  background: var(--blue-d); color: var(--white);
+}
+.status > .ok { background: #187a40; }
+.status > .early { background: var(--gold-d); color: var(--ink); }
+.platform p { margin: 0 0 14px; }
+/* The buttons close every card: notes and steps come before them, and margin-top: auto lines the buttons up on the
+   bottom edge of the cards in a row. */
+.platform .actions { margin-top: auto; padding-top: 4px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; width: 100%; }
+.platform .actions .btn { width: min(100%, 360px); text-align: center; white-space: nowrap; }
+.steps { margin: 0 0 14px; padding-left: 24px; color: var(--text); font-size: 16px; }
+.steps li { margin-bottom: 4px; }
+.platform .steps-note { font-size: 16px; color: var(--text); }
+
+/* privacy and legal */
+.legal { max-width: 860px; margin: 0 auto; }
+.legal h3 { margin: 32px 0 12px; }
+.legal ul { padding-left: 22px; margin: 0; }
+.legal li { margin-bottom: 8px; }
+.legal p { margin: 0 0 10px; }
+
+footer {
+  border-top: 2px solid var(--ink);
+  background: var(--navy);
+  padding: 26px 0 40px;
+  color: var(--muted); font-size: 16px; text-align: center;
+}
+footer p { margin: 6px 0; }
+
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  .btn:not(.btn-small) { padding: 12px 16px 14px; }
+  .intro { font-size: 18px; }
+  .block { padding: 20px 0 48px; }
+  .gallery { grid-template-columns: 1fr; }
+}
