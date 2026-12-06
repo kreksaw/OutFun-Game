@@ -161,7 +161,6 @@ html:not(.fr) [data-l="fr"], html.fr [data-l="en"] { display: none !important; }
   }
   .nav::-webkit-scrollbar { display: none; }
   .nav a { padding: 4px 0; }
-  section { scroll-margin-top: 100px; }
 }
 @media (max-width: 479px) {
   .bar .wrap { padding: 0 12px; gap: 12px; }
@@ -296,7 +295,12 @@ html:not(.fr) [data-l="fr"], html.fr [data-l="en"] { display: none !important; }
 @media (max-width: 419px) { .hero .logo, .hero .sub { image-rendering: auto; } }
 
 /* ---------- sections ---------- */
-section { scroll-margin-top: 64px; }
+/* A section link lands right under the sticky bar, never under it: --bar-h is the bar's real height plus its 2 px
+   shadow, measured by site.js whenever the bar changes size (two rows below 1100 px, taller with the French labels).
+   The values here only serve without JS. */
+:root { --bar-h: 64px; }
+@media (max-width: 1100px) { :root { --bar-h: 98px; } }
+[id] { scroll-margin-top: var(--bar-h); }
 .band {
   /* the trailer's striped caption band: 2 texels dark, 1 texel light (texel = 2px) */
   background: repeating-linear-gradient(to bottom, var(--band-d) 0 4px, var(--band-l) 4px 6px);

@@ -97,6 +97,17 @@
     if (other) other.hidden = false;
   }
 
+  /** Section links stop right under the sticky bar: its real height (two rows on phones) plus its 2 px shadow goes in
+      --bar-h, which the CSS uses as every anchor's scroll margin. */
+  function barOffset() {
+    var bar = document.querySelector(".bar");
+    if (!bar) return;
+    function set() { html.style.setProperty("--bar-h", Math.ceil(bar.getBoundingClientRect().height) + 2 + "px"); }
+    set();
+    if (window.ResizeObserver) new ResizeObserver(set).observe(bar);
+    else window.addEventListener("resize", set);
+  }
+
   function viewer() {
     var dlg = document.getElementById("viewer");
     if (!dlg || typeof dlg.showModal !== "function") return; // links still open the picture
@@ -157,6 +168,7 @@
       buttons[i].addEventListener("click", function () { apply(this.getAttribute("data-set-lang"), true); });
     }
     platformFirst();
+    barOffset();
     viewer();
   });
 })();
