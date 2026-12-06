@@ -443,6 +443,13 @@ section { scroll-margin-top: 64px; }
    bottom edge of the cards in a row. */
 .platform .actions { margin-top: auto; padding-top: 4px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; width: 100%; }
 .platform .actions .btn { width: min(100%, 360px); text-align: center; white-space: nowrap; }
+/* A store that is not open yet: the button stays in place, greyed out, not a link. */
+.btn-off {
+  cursor: default; color: #c9c6e8; border-color: #6d6a9c;
+  background: linear-gradient(to bottom, #5a5788 0 4px, #48457a 4px 50%, #3c3969 50% calc(100% - 4px), #312e5a calc(100% - 4px));
+}
+.btn-off:hover { filter: none; color: #c9c6e8; }
+.btn-off:active { transform: none; }
 .steps { margin: 0 0 14px; padding-left: 24px; color: var(--text); font-size: 16px; }
 .steps li { margin-bottom: 4px; }
 .platform .steps-note { font-size: 16px; color: var(--text); }

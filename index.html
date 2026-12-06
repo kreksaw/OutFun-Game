@@ -372,25 +372,28 @@
             <img class="icon" src="assets/img/icons/monitor.svg" width="70" height="70" alt="">
             <div class="plat-name">
               <h3 class="pix x2 ramp ramp-white ink">Windows</h3>
-              <p class="status pix x1"><span class="ok"><span data-l="en">Available</span><span data-l="fr">Disponible</span></span></p>
+              <!-- The itch.io page is not public yet (404 on 2026-12-06): Coming soon, steps hidden, button off. Once it is
+                   live: status span class "ok" (Available / Disponible), remove "hidden" from both step lists, and make
+                   the button a gold link again: class "btn btn-gold", href https://kreksaw.itch.io/outfun. -->
+              <p class="status pix x1"><span class="early"><span data-l="en">Coming soon</span><span data-l="fr">Bientôt</span></span></p>
             </div>
           </div>
           <p>
-            <span data-l="en">On itch.io, for Windows 10 or 11 (64-bit). Keyboard or gamepad.</span>
-            <span data-l="fr">Sur itch.io, pour Windows 10 ou 11 (64 bits). Clavier ou manette.</span>
+            <span data-l="en">Soon on itch.io, for Windows 10 or 11 (64-bit). Keyboard or gamepad.</span>
+            <span data-l="fr">Bientôt sur itch.io, pour Windows 10 ou 11 (64 bits). Clavier ou manette.</span>
           </p>
-          <ol class="steps" data-l="en">
+          <ol class="steps" data-l="en" hidden>
             <li>Download the .zip from itch.io and unzip it.</li>
             <li>Run OutFun.exe.</li>
             <li>If “Windows protected your PC” appears: More info, then Run anyway.</li>
           </ol>
-          <ol class="steps" data-l="fr">
+          <ol class="steps" data-l="fr" hidden>
             <li>Téléchargez le .zip sur itch.io et décompressez-le.</li>
             <li>Lancez OutFun.exe.</li>
             <li>Si «&nbsp;Windows a protégé votre ordinateur&nbsp;» s'affiche : Informations complémentaires, puis Exécuter quand même.</li>
           </ol>
           <div class="actions">
-            <a class="btn btn-gold" href="https://kreksaw.itch.io/outfun" rel="noopener noreferrer">itch.io</a>
+            <span class="btn btn-off" aria-disabled="true"><span data-l="en">itch.io · soon</span><span data-l="fr">itch.io · bientôt</span></span>
           </div>
         </article>
         <article class="platform" data-platform="mac">
@@ -403,8 +406,8 @@
             </div>
           </div>
           <p>
-            <span data-l="en">The Mac App Store version is on its way. Play the beta now with Apple's TestFlight app. macOS 12 or later, Apple silicon and Intel, keyboard or gamepad.</span>
-            <span data-l="fr">La version Mac App Store arrive. Jouez dès maintenant à la bêta avec l'app TestFlight d'Apple. macOS 12 ou plus récent, Apple silicon et Intel, clavier ou manette.</span>
+            <span data-l="en">The Mac App Store version is on its way. Play the beta now with Apple's TestFlight app (macOS 13 or later). Apple silicon and Intel, keyboard or gamepad.</span>
+            <span data-l="fr">La version Mac App Store arrive. Jouez dès maintenant à la bêta avec l'app TestFlight d'Apple (macOS 13 ou plus récent). Apple silicon et Intel, clavier ou manette.</span>
           </p>
           <div class="actions">
             <a class="btn btn-gold" href="https://apps.apple.com/app/testflight/id899247664" rel="noopener noreferrer">1. TestFlight</a>
