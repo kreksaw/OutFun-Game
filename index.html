@@ -393,7 +393,7 @@
             <li>Si «&nbsp;Windows a protégé votre ordinateur&nbsp;» s'affiche : Informations complémentaires, puis Exécuter quand même.</li>
           </ol>
           <div class="actions">
-            <span class="btn btn-off" aria-disabled="true"><span data-l="en">itch.io · soon</span><span data-l="fr">itch.io · bientôt</span></span>
+            <span class="btn btn-off" aria-disabled="true">itch.io</span>
           </div>
         </article>
         <article class="platform" data-platform="mac">
@@ -402,16 +402,22 @@
             <img class="icon" src="assets/img/icons/laptop.svg" width="70" height="70" alt="">
             <div class="plat-name">
               <h3 class="pix x2 ramp ramp-white ink">Mac</h3>
-              <p class="status pix x1"><span class="early"><span data-l="en">Beta</span><span data-l="fr">Bêta</span></span></p>
+              <!-- Nothing a Mac visitor can install yet (2026-12-07): the Mac 1.8 is not submitted to the App Store, and
+                   the TestFlight "Public" link only serves iOS builds (Mac build 350 waits for beta review). Coming soon,
+                   button off (greyed store name, the badge says Coming soon). Once the Mac version is on sale: status span class "ok" (Available / Disponible) and a
+                   gold link, class "btn btn-gold", href https://apps.apple.com/app/id6841373729 (universal purchase,
+                   same page as iPhone). If a Mac TestFlight build is approved first, the beta can come back instead:
+                   status Beta / Bêta, buttons "1. TestFlight" (https://apps.apple.com/app/testflight/id899247664,
+                   macOS 13 or later) and "2. Join beta" (https://testflight.apple.com/join/t7pw5z66). -->
+              <p class="status pix x1"><span class="early"><span data-l="en">Coming soon</span><span data-l="fr">Bientôt</span></span></p>
             </div>
           </div>
           <p>
-            <span data-l="en">The Mac App Store version is on its way. Play the beta now with Apple's TestFlight app (macOS 13 or later). Apple silicon and Intel, keyboard or gamepad.</span>
-            <span data-l="fr">La version Mac App Store arrive. Jouez dès maintenant à la bêta avec l'app TestFlight d'Apple (macOS 13 ou plus récent). Apple silicon et Intel, clavier ou manette.</span>
+            <span data-l="en">Soon on the Mac App Store, for Apple silicon and Intel Macs. Keyboard or gamepad.</span>
+            <span data-l="fr">Bientôt sur le Mac App Store, pour Mac Apple silicon et Intel. Clavier ou manette.</span>
           </p>
           <div class="actions">
-            <a class="btn btn-gold" href="https://apps.apple.com/app/testflight/id899247664" rel="noopener noreferrer">1. TestFlight</a>
-            <a class="btn" href="https://testflight.apple.com/join/t7pw5z66" rel="noopener noreferrer"><span data-l="en">2. Join beta</span><span data-l="fr">2. Rejoindre</span></a>
+            <span class="btn btn-off" aria-disabled="true">Mac App Store</span>
           </div>
         </article>
       </div>
