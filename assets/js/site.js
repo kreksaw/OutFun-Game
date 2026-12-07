@@ -80,13 +80,17 @@
   function platformFirst() {
     var p = pickPlatform();
     if (!p) return;
-    var card = document.querySelector('.platform[data-platform="' + p + '"]');
-    if (!card) return;
-    card.classList.add("mine");
-    card.parentNode.insertBefore(card, card.parentNode.firstElementChild);
+    // Every card of that platform (Android and Windows have two stores each) moves to the front, in page order.
+    var cards = document.querySelectorAll('.platform[data-platform="' + p + '"]');
+    if (!cards.length) return;
+    var list = cards[0].parentNode;
+    for (var c = cards.length - 1; c >= 0; c--) {
+      cards[c].classList.add("mine");
+      list.insertBefore(cards[c], list.firstElementChild);
+    }
     if (p !== "ios") return;
     // iPhone / iPad: the game is live there, so the main buttons go straight to the App Store.
-    var store = card.querySelector("[data-store]");
+    var store = cards[0].querySelector("[data-store]");
     var direct = document.querySelectorAll("[data-direct]");
     for (var i = 0; i < direct.length; i++) {
       direct[i].setAttribute("href", store.getAttribute("href"));

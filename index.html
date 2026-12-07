@@ -333,7 +333,7 @@
             <img class="icon" src="assets/img/icons/tablet.svg" width="70" height="70" alt="">
             <div class="plat-name">
               <h3 class="pix x2 ramp ramp-white ink">iPhone &amp; iPad</h3>
-              <p class="status pix x1"><span class="ok"><span data-l="en">Available</span><span data-l="fr">Disponible</span></span></p>
+              <p class="status pix x1"><span class="ok"><span data-l="en">Available</span><span data-l="fr">Disponible</span></span><span class="store">App Store</span></p>
             </div>
           </div>
           <p>
@@ -344,30 +344,77 @@
             <a class="btn btn-gold" href="https://apps.apple.com/app/id6841373729" rel="noopener noreferrer" data-store>App Store</a>
           </div>
         </article>
+        <article class="platform" data-platform="mac">
+          <p class="yours pix x1"><span data-l="en">Your device</span><span data-l="fr">Votre appareil</span></p>
+          <div class="plat-head">
+            <img class="icon" src="assets/img/icons/laptop.svg" width="70" height="70" alt="">
+            <div class="plat-name">
+              <h3 class="pix x2 ramp ramp-white ink">Mac</h3>
+              <p class="status pix x1"><span class="early"><span data-l="en">Soon</span><span data-l="fr">Bientôt</span></span><span class="store">Mac App Store</span></p>
+            </div>
+          </div>
+          <!-- Nothing a Mac visitor can install yet (2026-12-07): the Mac 1.8 is not on sale, and the TestFlight "Public"
+               link only serves iOS builds (Mac build 350 waits for beta review). Once the Mac version is on sale: status
+               class "ok" (Available / Disponible) and a gold link, class "btn btn-gold", href
+               https://apps.apple.com/app/id6841373729 (universal purchase, same page as iPhone), label "App Store". If a
+               Mac TestFlight build is approved first, the beta can come back instead: status Beta / Bêta, buttons
+               "1. TestFlight" (https://apps.apple.com/app/testflight/id899247664, macOS 13 or later) and "2. Join beta"
+               (https://testflight.apple.com/join/t7pw5z66). -->
+          <p>
+            <span data-l="en">Soon on the Mac App Store, for Apple silicon and Intel Macs. Keyboard or gamepad.</span>
+            <span data-l="fr">Bientôt sur le Mac App Store, pour Mac Apple silicon et Intel. Clavier ou manette.</span>
+          </p>
+          <div class="actions">
+            <span class="btn btn-off" aria-disabled="true"><span data-l="en">Coming soon</span><span data-l="fr">Bientôt</span></span>
+          </div>
+        </article>
         <article class="platform" data-platform="android">
           <p class="yours pix x1"><span data-l="en">Your device</span><span data-l="fr">Votre appareil</span></p>
           <div class="plat-head">
             <img class="icon" src="assets/img/icons/phone.svg" width="70" height="70" alt="">
             <div class="plat-name">
               <h3 class="pix x2 ramp ramp-white ink">Android</h3>
-              <p class="status pix x1"><span class="ok"><span data-l="en">Available</span><span data-l="fr">Disponible</span></span></p>
+              <p class="status pix x1"><span class="ok"><span data-l="en">Available</span><span data-l="fr">Disponible</span></span><span class="store">itch.io</span></p>
             </div>
           </div>
-          <!-- 2026-12-07: the APK is public on itch.io (anyone); Google Play is closed testing only (invited testers), so
-               its button opens the opt-in page, not the store page (404 to everyone else). When the game reaches Play
-               production: Google Play becomes the gold button (https://play.google.com/store/apps/details?id=com.kreksaw.outfun),
-               the APK the second one, and the tester lines go. -->
           <p>
-            <span data-l="en">Free APK on itch.io, for 64-bit phones with Android 7.1 or later. On Google Play, OutFun is in closed testing for now, for invited testers.</span>
-            <span data-l="fr">APK gratuit sur itch.io, pour téléphones 64 bits sous Android 7.1 ou plus récent. Sur Google Play, OutFun est pour l'instant en test fermé, réservé aux testeurs invités.</span>
+            <span data-l="en">Free APK on itch.io, for 64-bit phones with Android 7.1 or later.</span>
+            <span data-l="fr">APK gratuit sur itch.io, pour téléphones 64 bits sous Android 7.1 ou plus récent.</span>
           </p>
-          <p class="steps-note">
-            <span data-l="en">APK: download it on your phone and open it; allow your browser to install apps if Android asks. Google Play testers: tap “Become a tester” with your phone's Google account on the page that opens, then install the game from Google Play. Want to test it? Write to <a href="mailto:kreksaw.games@gmail.com">kreksaw.games@gmail.com</a>.</span>
-            <span data-l="fr">APK&nbsp;: téléchargez-le sur votre téléphone et ouvrez-le&nbsp;; autorisez votre navigateur à installer des applis si Android le demande. Testeurs Google Play&nbsp;: sur la page qui s'ouvre, touchez «&nbsp;Devenir testeur&nbsp;» avec le compte Google de votre téléphone, puis installez le jeu depuis Google Play. Envie de tester&nbsp;? Écrivez à <a href="mailto:kreksaw.games@gmail.com">kreksaw.games@gmail.com</a>.</span>
-          </p>
+          <ol class="steps" data-l="en">
+            <li>On your phone, download the APK from itch.io.</li>
+            <li>Open it. If Android asks, allow your browser to install apps.</li>
+          </ol>
+          <ol class="steps" data-l="fr">
+            <li>Sur votre téléphone, téléchargez l'APK sur itch.io.</li>
+            <li>Ouvrez-le. Si Android le demande, autorisez votre navigateur à installer des applis.</li>
+          </ol>
           <div class="actions">
             <a class="btn btn-gold" href="https://kreksaw.itch.io/outfun" rel="noopener noreferrer">itch.io · APK</a>
-            <a class="btn" href="https://play.google.com/apps/testing/com.kreksaw.outfun" rel="noopener noreferrer">Google Play</a>
+          </div>
+        </article>
+        <article class="platform" data-platform="android">
+          <p class="yours pix x1"><span data-l="en">Your device</span><span data-l="fr">Votre appareil</span></p>
+          <div class="plat-head">
+            <img class="icon" src="assets/img/icons/phone.svg" width="70" height="70" alt="">
+            <div class="plat-name">
+              <h3 class="pix x2 ramp ramp-white ink">Android</h3>
+              <p class="status pix x1"><span class="early"><span data-l="en"><span class="long">Closed beta</span><span class="short">Beta</span></span><span data-l="fr"><span class="long">Bêta fermée</span><span class="short">Bêta</span></span></span><span class="store">Google Play</span></p>
+            </div>
+          </div>
+          <!-- Google Play is closed testing only (invited testers): the button opens the opt-in page, not the store page
+               (404 to everyone else). When the game reaches Play production: status Available / Disponible, the button
+               goes to https://play.google.com/store/apps/details?id=com.kreksaw.outfun, and the tester lines go. -->
+          <p>
+            <span data-l="en">OutFun is in closed testing on Google Play, open to invited testers for now. The public release is on its way.</span>
+            <span data-l="fr">OutFun est en test fermé sur Google Play, réservé pour l'instant aux testeurs invités. La sortie publique arrive.</span>
+          </p>
+          <p class="steps-note">
+            <span data-l="en">Invited testers: on the page that opens, tap “Become a tester” with your phone's Google account, then install the game from Google Play. Want to test it? Write to <a href="mailto:kreksaw.games@gmail.com">kreksaw.games@gmail.com</a>.</span>
+            <span data-l="fr">Testeurs invités&nbsp;: sur la page qui s'ouvre, touchez «&nbsp;Devenir testeur&nbsp;» avec le compte Google de votre téléphone, puis installez le jeu depuis Google Play. Envie de tester&nbsp;? Écrivez à <a href="mailto:kreksaw.games@gmail.com">kreksaw.games@gmail.com</a>.</span>
+          </p>
+          <div class="actions">
+            <a class="btn btn-gold" href="https://play.google.com/apps/testing/com.kreksaw.outfun" rel="noopener noreferrer">Google Play</a>
           </div>
         </article>
         <article class="platform" data-platform="windows">
@@ -376,7 +423,7 @@
             <img class="icon" src="assets/img/icons/monitor.svg" width="70" height="70" alt="">
             <div class="plat-name">
               <h3 class="pix x2 ramp ramp-white ink">Windows</h3>
-              <p class="status pix x1"><span class="ok"><span data-l="en">Available</span><span data-l="fr">Disponible</span></span></p>
+              <p class="status pix x1"><span class="ok"><span data-l="en">Available</span><span data-l="fr">Disponible</span></span><span class="store">itch.io</span></p>
             </div>
           </div>
           <p>
@@ -397,28 +444,24 @@
             <a class="btn btn-gold" href="https://kreksaw.itch.io/outfun" rel="noopener noreferrer">itch.io</a>
           </div>
         </article>
-        <article class="platform" data-platform="mac">
+        <article class="platform" data-platform="windows">
           <p class="yours pix x1"><span data-l="en">Your device</span><span data-l="fr">Votre appareil</span></p>
           <div class="plat-head">
-            <img class="icon" src="assets/img/icons/laptop.svg" width="70" height="70" alt="">
+            <img class="icon" src="assets/img/icons/monitor.svg" width="70" height="70" alt="">
             <div class="plat-name">
-              <h3 class="pix x2 ramp ramp-white ink">Mac</h3>
-              <!-- Nothing a Mac visitor can install yet (2026-12-07): the Mac 1.8 is not submitted to the App Store, and
-                   the TestFlight "Public" link only serves iOS builds (Mac build 350 waits for beta review). Coming soon,
-                   button off (greyed store name, the badge says Coming soon). Once the Mac version is on sale: status span class "ok" (Available / Disponible) and a
-                   gold link, class "btn btn-gold", href https://apps.apple.com/app/id6841373729 (universal purchase,
-                   same page as iPhone). If a Mac TestFlight build is approved first, the beta can come back instead:
-                   status Beta / Bêta, buttons "1. TestFlight" (https://apps.apple.com/app/testflight/id899247664,
-                   macOS 13 or later) and "2. Join beta" (https://testflight.apple.com/join/t7pw5z66). -->
-              <p class="status pix x1"><span class="early"><span data-l="en">Coming soon</span><span data-l="fr">Bientôt</span></span></p>
+              <h3 class="pix x2 ramp ramp-white ink">Windows</h3>
+              <p class="status pix x1"><span class="early"><span data-l="en">Soon</span><span data-l="fr">Bientôt</span></span><span class="store"><span class="long">Microsoft Store</span><span class="short">MS Store</span></span></p>
             </div>
           </div>
+          <!-- Microsoft Store: submission in progress (2026-12-07). Once the listing is live: status class "ok" (Available /
+               Disponible), a gold link to the Store page (class "btn btn-gold", label "Microsoft Store", which fits a card
+               from 390 px screens up; "MS Store" below), and Microsoft Store in the privacy list of linked services. -->
           <p>
-            <span data-l="en">Soon on the Mac App Store, for Apple silicon and Intel Macs. Keyboard or gamepad.</span>
-            <span data-l="fr">Bientôt sur le Mac App Store, pour Mac Apple silicon et Intel. Clavier ou manette.</span>
+            <span data-l="en">Soon on the Microsoft Store, for Windows 10 and 11. Keyboard or gamepad.</span>
+            <span data-l="fr">Bientôt sur le Microsoft Store, pour Windows 10 et 11. Clavier ou manette.</span>
           </p>
           <div class="actions">
-            <span class="btn btn-off" aria-disabled="true">Mac App Store</span>
+            <span class="btn btn-off" aria-disabled="true"><span data-l="en">Coming soon</span><span data-l="fr">Bientôt</span></span>
           </div>
         </article>
       </div>
@@ -459,12 +502,12 @@
         <p><strong>Publisher:</strong> kreksaw, independent developer. Contact: <a href="mailto:kreksaw.games@gmail.com">kreksaw.games@gmail.com</a>.</p>
         <!-- TODO before going live: the host's name, address and phone number (French law, LCEN art. 6). -->
         <p><strong>Hosting:</strong> GitHub Pages, by GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States. Phone: +1 415 735 4488.</p>
-        <p>Apple, App Store, iPhone, iPad, Mac and TestFlight are trademarks of Apple Inc. Google Play and Android are trademarks of Google LLC. Windows and the Windows logo are trademarks of Microsoft Corporation. The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License. Stunt Car Racer belongs to its respective owners.</p>
+        <p>Apple, App Store, iPhone, iPad, Mac and TestFlight are trademarks of Apple Inc. Google Play and Android are trademarks of Google LLC. Windows, the Windows logo and Microsoft Store are trademarks of Microsoft Corporation. The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License. Stunt Car Racer belongs to its respective owners.</p>
       </div>
       <div data-l="fr">
         <p><strong>Éditeur&nbsp;:</strong> kreksaw, développeur indépendant. Contact&nbsp;: <a href="mailto:kreksaw.games@gmail.com">kreksaw.games@gmail.com</a>.</p>
         <p><strong>Hébergement&nbsp;:</strong> GitHub Pages, par GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Téléphone&nbsp;: +1 415 735 4488.</p>
-        <p>Apple, App Store, iPhone, iPad, Mac et TestFlight sont des marques d'Apple Inc. Google Play et Android sont des marques de Google LLC. Windows et le logo Windows sont des marques de Microsoft Corporation. Le robot Android est reproduit ou modifié à partir d'une création de Google, partagée et utilisée selon les conditions de la licence Creative Commons Attribution 3.0. Stunt Car Racer appartient à ses ayants droit.</p>
+        <p>Apple, App Store, iPhone, iPad, Mac et TestFlight sont des marques d'Apple Inc. Google Play et Android sont des marques de Google LLC. Windows, le logo Windows et Microsoft Store sont des marques de Microsoft Corporation. Le robot Android est reproduit ou modifié à partir d'une création de Google, partagée et utilisée selon les conditions de la licence Creative Commons Attribution 3.0. Stunt Car Racer appartient à ses ayants droit.</p>
       </div>
     </div>
   </div>

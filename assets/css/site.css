@@ -421,9 +421,12 @@ html:not(.fr) [data-l="fr"], html.fr [data-l="en"] { display: none !important; }
    14x14 texels, so 70 px is a whole 5x. */
 .plat-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
 .platform .icon { flex: none; width: 70px; height: 70px; image-rendering: pixelated; }
-.plat-name { height: 70px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; }
+.plat-name { min-height: 70px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; }
 .platform h3 { margin: -4px 0 0; white-space: nowrap; } /* the F2 capitals start 6 px under the line top: with their 2 px outline, their top meets the icon top */
-.platform .status { margin: 0; display: flex; }
+/* The status line: the badge, then the store in gold letters ("[AVAILABLE] ITCH.IO"); it wraps only if a card is too narrow. */
+.platform .status { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.status > .store { color: var(--gold-l); padding-top: 2px; }
+.status .short { display: none; }
 /* Narrow cards (phones, and two columns just above 900 px): the "Your device" badge would cover the name, so it sits on
    the card's top edge like a tab. Below 360 px screens a card is too narrow for IPHONE & IPAD beside its icon: the icon goes
    back above the name. */
@@ -431,17 +434,21 @@ html:not(.fr) [data-l="fr"], html.fr [data-l="en"] { display: none !important; }
 @container (max-width: 430px) { /* content width: name 194 + icon 82 + badge 131 + room */
   .yours { top: -15px; right: 14px; }
 }
+@container (max-width: 289px) { /* screens under ~375 px (360 px Android phones): short status and store names */
+  .status .long { display: none; }
+  .status .short { display: inline; }
+}
 @container (max-width: 275px) {
   .plat-head { flex-direction: column; gap: 14px; }
   .plat-name { height: auto; gap: 10px; }
   .platform h3 { margin: 0; }
 }
-.status > span {
+.status > span:not(.store) {
   display: inline-block; font-size: 16px; padding: 6px 8px 4px; border: 2px solid var(--ink);
   background: var(--blue-d); color: var(--white);
 }
-.status > .ok { background: #187a40; }
-.status > .early { background: var(--gold-d); color: var(--ink); }
+.status > span.ok { background: #187a40; } /* span.: outranks the :not(.store) base */
+.status > span.early { background: var(--gold-d); color: var(--ink); }
 .platform p { margin: 0 0 14px; }
 /* The buttons close every card: notes and steps come before them, and margin-top: auto lines the buttons up on the
    bottom edge of the cards in a row. */
