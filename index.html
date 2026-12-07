@@ -327,19 +327,46 @@
         <span data-l="fr">Gratuit sur toutes les plateformes. Sans pub, sans compte.</span>
       </p>
       <div class="platforms">
+        <article class="platform" data-platform="windows">
+          <p class="yours pix x1"><span data-l="en">Your device</span><span data-l="fr">Votre appareil</span></p>
+          <div class="plat-head">
+            <img class="icon" src="assets/img/icons/monitor.svg" width="70" height="70" alt="">
+            <div class="plat-name">
+              <h3 class="pix x2 ramp ramp-white ink can-wrap">Microsoft Store</h3>
+              <p class="status pix x1"><span class="early"><span data-l="en">Soon</span><span data-l="fr">Bientôt</span></span><span class="label"><span data-l="en">Windows 10 or 11</span><span data-l="fr">Windows 10 ou 11</span></span></p>
+            </div>
+          </div>
+          <!-- Microsoft Store: submitted for certification (2026-12-07). Once the listing is live: status class "ok"
+               (Available / Disponible), a gold link to the Store page (class "btn btn-gold", label "Microsoft Store"),
+               and Microsoft Store in the privacy list of linked services. The tile holds no sentence (user 2026-12-07). -->
+          <div class="actions">
+            <span class="btn btn-off" aria-disabled="true"><span data-l="en">Coming soon</span><span data-l="fr">Bientôt</span></span>
+          </div>
+        </article>
+        <article class="platform" data-platform="windows">
+          <p class="yours pix x1"><span data-l="en">Your device</span><span data-l="fr">Votre appareil</span></p>
+          <div class="plat-head">
+            <img class="icon" src="assets/img/icons/monitor.svg" width="70" height="70" alt="">
+            <div class="plat-name">
+              <h3 class="pix x2 ramp ramp-white ink">itch.io</h3>
+              <p class="status pix x1"><span class="ok"><span data-l="en">Available</span><span data-l="fr">Disponible</span></span><span class="label"><span data-l="en">Windows 10 or 11</span><span data-l="fr">Windows 10 ou 11</span></span></p>
+            </div>
+          </div>
+          <!-- The Windows zip on itch.io (public since 2026-12-07; the zip holds OutFun/OutFun.exe). No sentence or install
+               steps in the tile (user 2026-12-07): the itch.io page carries them. -->
+          <div class="actions">
+            <a class="btn btn-gold" href="https://kreksaw.itch.io/outfun" rel="noopener noreferrer">itch.io</a>
+          </div>
+        </article>
         <article class="platform" data-platform="ios">
           <p class="yours pix x1"><span data-l="en">Your device</span><span data-l="fr">Votre appareil</span></p>
           <div class="plat-head">
             <img class="icon" src="assets/img/icons/tablet.svg" width="70" height="70" alt="">
             <div class="plat-name">
               <h3 class="pix x2 ramp ramp-white ink">iPhone &amp; iPad</h3>
-              <p class="status pix x1"><span class="ok"><span data-l="en">Available</span><span data-l="fr">Disponible</span></span><span class="store">App Store</span></p>
+              <p class="status pix x1"><span class="ok"><span data-l="en">Available</span><span data-l="fr">Disponible</span></span><span class="label">App Store</span></p>
             </div>
           </div>
-          <p>
-            <span data-l="en">On the App Store, for iPhone and iPad.</span>
-            <span data-l="fr">Sur l'App Store, pour iPhone et iPad.</span>
-          </p>
           <div class="actions">
             <a class="btn btn-gold" href="https://apps.apple.com/app/id6841373729" rel="noopener noreferrer" data-store>App Store</a>
           </div>
@@ -350,7 +377,7 @@
             <img class="icon" src="assets/img/icons/laptop.svg" width="70" height="70" alt="">
             <div class="plat-name">
               <h3 class="pix x2 ramp ramp-white ink">Mac</h3>
-              <p class="status pix x1"><span class="early"><span data-l="en">Soon</span><span data-l="fr">Bientôt</span></span><span class="store">Mac App Store</span></p>
+              <p class="status pix x1"><span class="early"><span data-l="en">Soon</span><span data-l="fr">Bientôt</span></span><span class="label">Mac App Store</span></p>
             </div>
           </div>
           <!-- Nothing a Mac visitor can install yet (2026-12-07): the Mac 1.8 is not on sale, and the TestFlight "Public"
@@ -360,10 +387,6 @@
                Mac TestFlight build is approved first, the beta can come back instead: status Beta / Bêta, buttons
                "1. TestFlight" (https://apps.apple.com/app/testflight/id899247664, macOS 13 or later) and "2. Join beta"
                (https://testflight.apple.com/join/t7pw5z66). -->
-          <p>
-            <span data-l="en">Soon on the Mac App Store, for Apple silicon and Intel Macs. Keyboard or gamepad.</span>
-            <span data-l="fr">Bientôt sur le Mac App Store, pour Mac Apple silicon et Intel. Clavier ou manette.</span>
-          </p>
           <div class="actions">
             <span class="btn btn-off" aria-disabled="true"><span data-l="en">Coming soon</span><span data-l="fr">Bientôt</span></span>
           </div>
@@ -374,7 +397,7 @@
             <img class="icon" src="assets/img/icons/phone.svg" width="70" height="70" alt="">
             <div class="plat-name">
               <h3 class="pix x2 ramp ramp-white ink">Android</h3>
-              <p class="status pix x1"><span class="ok"><span data-l="en">Available</span><span data-l="fr">Disponible</span></span><span class="store">itch.io</span></p>
+              <p class="status pix x1"><span class="ok"><span data-l="en">Available</span><span data-l="fr">Disponible</span></span><span class="label">itch.io</span></p>
             </div>
           </div>
           <p>
@@ -399,7 +422,7 @@
             <img class="icon" src="assets/img/icons/phone.svg" width="70" height="70" alt="">
             <div class="plat-name">
               <h3 class="pix x2 ramp ramp-white ink">Android</h3>
-              <p class="status pix x1"><span class="early"><span data-l="en"><span class="long">Closed beta</span><span class="short">Beta</span></span><span data-l="fr"><span class="long">Bêta fermée</span><span class="short">Bêta</span></span></span><span class="store">Google Play</span></p>
+              <p class="status pix x1"><span class="early"><span data-l="en"><span class="long">Closed beta</span><span class="short">Beta</span></span><span data-l="fr"><span class="long">Bêta fermée</span><span class="short">Bêta</span></span></span><span class="label">Google Play</span></p>
             </div>
           </div>
           <!-- Google Play is closed testing only (invited testers): the button opens the opt-in page, not the store page
@@ -415,53 +438,6 @@
           </p>
           <div class="actions">
             <a class="btn btn-gold" href="https://play.google.com/apps/testing/com.kreksaw.outfun" rel="noopener noreferrer">Google Play</a>
-          </div>
-        </article>
-        <article class="platform" data-platform="windows">
-          <p class="yours pix x1"><span data-l="en">Your device</span><span data-l="fr">Votre appareil</span></p>
-          <div class="plat-head">
-            <img class="icon" src="assets/img/icons/monitor.svg" width="70" height="70" alt="">
-            <div class="plat-name">
-              <h3 class="pix x2 ramp ramp-white ink">Windows</h3>
-              <p class="status pix x1"><span class="ok"><span data-l="en">Available</span><span data-l="fr">Disponible</span></span><span class="store">itch.io</span></p>
-            </div>
-          </div>
-          <p>
-            <span data-l="en">Free on itch.io, for Windows 10 or 11 (64-bit). Keyboard or gamepad.</span>
-            <span data-l="fr">Gratuit sur itch.io, pour Windows 10 ou 11 (64 bits). Clavier ou manette.</span>
-          </p>
-          <ol class="steps" data-l="en">
-            <li>Download the .zip from itch.io and unzip it.</li>
-            <li>Open the OutFun folder and run OutFun.exe.</li>
-            <li>If “Windows protected your PC” appears: More info, then Run anyway.</li>
-          </ol>
-          <ol class="steps" data-l="fr">
-            <li>Téléchargez le .zip sur itch.io et décompressez-le.</li>
-            <li>Ouvrez le dossier OutFun et lancez OutFun.exe.</li>
-            <li>Si «&nbsp;Windows a protégé votre ordinateur&nbsp;» s'affiche&nbsp;: Informations complémentaires, puis Exécuter quand même.</li>
-          </ol>
-          <div class="actions">
-            <a class="btn btn-gold" href="https://kreksaw.itch.io/outfun" rel="noopener noreferrer">itch.io</a>
-          </div>
-        </article>
-        <article class="platform" data-platform="windows">
-          <p class="yours pix x1"><span data-l="en">Your device</span><span data-l="fr">Votre appareil</span></p>
-          <div class="plat-head">
-            <img class="icon" src="assets/img/icons/monitor.svg" width="70" height="70" alt="">
-            <div class="plat-name">
-              <h3 class="pix x2 ramp ramp-white ink">Windows</h3>
-              <p class="status pix x1"><span class="early"><span data-l="en">Soon</span><span data-l="fr">Bientôt</span></span><span class="store"><span class="long">Microsoft Store</span><span class="short">MS Store</span></span></p>
-            </div>
-          </div>
-          <!-- Microsoft Store: submission in progress (2026-12-07). Once the listing is live: status class "ok" (Available /
-               Disponible), a gold link to the Store page (class "btn btn-gold", label "Microsoft Store", which fits a card
-               from 390 px screens up; "MS Store" below), and Microsoft Store in the privacy list of linked services. -->
-          <p>
-            <span data-l="en">Soon on the Microsoft Store, for Windows 10 and 11. Keyboard or gamepad.</span>
-            <span data-l="fr">Bientôt sur le Microsoft Store, pour Windows 10 et 11. Clavier ou manette.</span>
-          </p>
-          <div class="actions">
-            <span class="btn btn-off" aria-disabled="true"><span data-l="en">Coming soon</span><span data-l="fr">Bientôt</span></span>
           </div>
         </article>
       </div>
