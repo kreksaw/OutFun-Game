@@ -147,12 +147,21 @@ html:not(.fr) [data-l="fr"], html.fr [data-l="en"] { display: none !important; }
   box-shadow: 0 0 0 2px var(--ink);
 }
 .bar .btn-mini:active { transform: none; box-shadow: 0 0 0 2px var(--ink); }
+/* The platform logos of the hero pill, framed like it, as tall as the Download button and just left of it
+   (user 2026-12-08). */
+.bar-os {
+  display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 10px; margin-right: -8px;
+  background: var(--navy); border: 2px solid var(--gold-d); box-shadow: 0 0 0 2px var(--ink);
+}
+.bar-os:hover { border-color: var(--gold); }
+.bar-os img { image-rendering: pixelated; }
 .nav .short { display: none; }
 
 @media (max-width: 1100px) {
   /* Narrow windows: the section links move to a second row under the brand instead of disappearing. */
   .bar .wrap { flex-wrap: wrap; row-gap: 0; min-height: 56px; }
-  .bar .btn-mini { margin-left: auto; }
+  .bar .btn-mini, .bar-os { margin-left: auto; }
+  .bar-os + .btn-mini { margin-left: 0; }
   .nav {
     order: 3; width: 100%; margin: 0; padding: 2px 0 6px;
     flex-wrap: nowrap; justify-content: center; gap: 18px;
@@ -169,6 +178,8 @@ html:not(.fr) [data-l="fr"], html.fr [data-l="en"] { display: none !important; }
   .nav .short { display: inline; }
 }
 @media (max-width: 359px) { .nav { gap: 8px; font-size: 13px; } }
+/* Under 640 px the logos would push EN / FR onto a second line (phones): the hero pill shows them there. */
+@media (max-width: 639px) { .bar-os { display: none; } .bar .bar-os + .btn-mini { margin-left: auto; } }
 
 /* ---------- buttons, styled like the game's menu buttons ---------- */
 .btn {
