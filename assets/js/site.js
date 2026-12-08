@@ -16,16 +16,13 @@
     }
   };
 
+  /** ?lang= (the visitor's own switch) wins; else the device's main language: French in French, English for
+      everything else, English included (user 2026-12-08). Later languages in the list are not looked at. */
   function pickLang() {
     var q = /[?&]lang=(en|fr)\b/.exec(location.search);
     if (q) return q[1];
-    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
-    for (var i = 0; i < list.length; i++) {
-      var l = String(list[i] || "").toLowerCase();
-      if (l.indexOf("fr") === 0) return "fr";
-      if (l.indexOf("en") === 0) return "en";
-    }
-    return "en";
+    var main = navigator.languages && navigator.languages.length ? navigator.languages[0] : navigator.language;
+    return String(main || "").toLowerCase().indexOf("fr") === 0 ? "fr" : "en";
   }
 
   /** "ios", "android", "mac", "windows" or "" (iPadOS reports a Mac with touch points). */
