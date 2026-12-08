@@ -251,8 +251,6 @@ html:not(.fr) [data-l="fr"], html.fr [data-l="en"] { display: none !important; }
    3 texels down (6 px), so -16 px leaves ~10 px between SUNSET JOYRIDE and the tagline. The buttons stand apart below. */
 .tagline { margin: -16px 0 0; }
 .cta { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; margin-top: 48px; }
-.other { margin: 4px 0 0; font-size: 16px; }
-.other a { color: var(--white); }
 .pills { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .pills li {
   font-family: var(--pix); font-size: 16px; line-height: 1; text-transform: uppercase; -webkit-font-smoothing: none;

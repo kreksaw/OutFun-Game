@@ -88,17 +88,8 @@
       cards[c].classList.add("mine");
       list.insertBefore(cards[c], list.firstElementChild);
     }
-    if (p !== "ios") return;
-    // iPhone / iPad: the game is live there, so the main buttons go straight to the App Store.
-    var store = cards[0].querySelector("[data-store]");
-    var direct = document.querySelectorAll("[data-direct]");
-    for (var i = 0; i < direct.length; i++) {
-      direct[i].setAttribute("href", store.getAttribute("href"));
-      direct[i].setAttribute("rel", "noopener noreferrer");
-      direct[i].textContent = "App Store";
-    }
-    var other = document.querySelector(".hero .other");
-    if (other) other.hidden = false;
+    // The header and hero buttons stay the same on every platform (user 2026-12-08): they lead to the Download
+    // section, where this reordering puts the visitor's platform first.
   }
 
   /** Section links stop right under the sticky bar: its real height (two rows on phones) plus its 2 px shadow goes in
