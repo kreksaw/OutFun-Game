@@ -357,8 +357,11 @@ html:not(.fr) [data-l="fr"], html.fr [data-l="en"] { display: none !important; }
   background: linear-gradient(to bottom, #2b3088 0, #1f2366 62%, #171a52 62%, #12143e);
   border-bottom: 2px solid var(--ink);
 }
-/* one picture pixel = one game texel, shown at a whole 2x (a little less only on the narrowest phones) */
-.car-plate img { display: block; width: min(256px, 100%); height: auto; margin: 0 auto; image-rendering: pixelated; }
+/* one picture pixel = one game texel, shown at a whole 2x (a little less only on the narrowest phones). The picture is a
+   strip of 29 frames (the car turning from its 3/4 view to the mirror 3/4 view): the window shows one frame, and
+   site.js moves the strip on hover (translateX of -k/29 of its width = frame k). */
+.car-plate .turn { width: min(264px, 100%); aspect-ratio: 132 / 90; margin: 0 auto; overflow: hidden; }
+.car-plate .turn img { display: block; width: 2900%; max-width: none; height: 100%; image-rendering: pixelated; }
 .car h3 { margin: 0 0 10px; }
 .car p { font-size: 16px; }
 /* engine on one line, power and weight on the next, pinned to the card's bottom so the rows line up */

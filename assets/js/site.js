@@ -1,4 +1,5 @@
-/* OutFun website: language switch (EN/FR), the visitor's platform first in Download, and the screenshot viewer.
+/* OutFun website: language switch (EN/FR), the visitor's platform first in Download, the garage cars turning on hover,
+   and the screenshot viewer.
    No cookies, no storage, no network calls. The language comes from ?lang=fr|en or the browser's own language list;
    switching only rewrites ?lang= in the address bar. The platform is read from the user agent in the page and
    never leaves it. */
@@ -89,6 +90,56 @@
     // section, where this reordering puts the visitor's platform first.
   }
 
+  /** Garage cars turn while the mouse is on their card (no click): from the 3/4 view to the mirror 3/4 view and back,
+      easing in and out at each end and when the turn starts; when the mouse leaves, the car stays where it is (user
+      2026-12-08). On touch screens a tap does one sweep to the other side. Each picture is a strip of FRAMES frames
+      (build_assets.py cars()); the shown frame is set by moving the strip. Still for visitors who ask for reduced
+      motion. */
+  function carTurn() {
+    var FRAMES = 29, SWEEP_MS = 1800; // one full 3/4-to-3/4 sweep
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!window.requestAnimationFrame) return;
+    var cards = document.querySelectorAll(".garage .car");
+    for (var i = 0; i < cards.length; i++) setup(cards[i]);
+
+    function ease(t) { return t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) * (1 - t); }
+
+    function setup(card) {
+      var strip = card.querySelector(".turn img");
+      if (!strip) return;
+      var pos = 0, dir = 1, from = 0, to = 1, start = 0, dur = 0, raf = 0, keep = false, shown = 0, lastType = "";
+      function show() {
+        var f = Math.round(pos * (FRAMES - 1));
+        if (f === shown) return;
+        shown = f;
+        strip.style.transform = "translateX(" + (-100 * f / FRAMES) + "%)";
+      }
+      function leg(now) { // from where the car is (at rest) to the end it is heading for
+        if (pos >= 1) dir = -1; else if (pos <= 0) dir = 1;
+        from = pos; to = dir > 0 ? 1 : 0; start = now; dur = Math.abs(to - from) * SWEEP_MS;
+      }
+      function tick(now) {
+        var t = dur > 0 ? Math.min(1, (now - start) / dur) : 1;
+        pos = from + (to - from) * ease(t);
+        show();
+        if (t < 1) { raf = requestAnimationFrame(tick); return; }
+        pos = to;
+        if (keep) { leg(now); raf = requestAnimationFrame(tick); } else raf = 0;
+      }
+      function go(hold) {
+        keep = hold;
+        if (raf) return;
+        leg(performance.now());
+        raf = requestAnimationFrame(tick);
+      }
+      function stop() { keep = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
+      card.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") go(true); });
+      card.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") stop(); });
+      card.addEventListener("pointerdown", function (e) { lastType = e.pointerType; });
+      card.addEventListener("click", function () { if (lastType && lastType !== "mouse") go(false); });
+    }
+  }
+
   /** Section links stop right under the sticky bar: its real height (two rows on phones) plus its 2 px shadow goes in
       --bar-h, which the CSS uses as every anchor's scroll margin. */
   function barOffset() {
@@ -160,6 +211,7 @@
       buttons[i].addEventListener("click", function () { apply(this.getAttribute("data-set-lang"), true); });
     }
     platformFirst();
+    carTurn();
     barOffset();
     viewer();
   });
